@@ -2558,6 +2558,11 @@ form.woocommerce-ordering {
   padding: 15px;
 }
 
+.woocommerce div.product form.variations_form table.variations th {
+  vertical-align: middle !important;
+  background: none;
+}
+
 .woocommerce div.product .product_meta {
   display: block;
   float: none;
