@@ -97,6 +97,11 @@ if ( ! class_exists( 'Kirki_Field_Repeater' ) ) {
 								$subfield_value = (int) $subfield_value;
 								break;
 							case 'color':
+								// An empty color ( e.g. null in a header preset ) makes ariColor pass null to string
+								// functions, and the PHP 8.1+ deprecation notices end up in the customizer JSON / scripts.
+								if ( ! is_string( $subfield_value ) || '' === $subfield_value ) {
+									break;
+								}
 								// Instantiate the object.
 								$color_obj = ariColor::newColor( $subfield_value );
 								$$subfield_value = $color_obj->toCSS( $color_obj->mode );

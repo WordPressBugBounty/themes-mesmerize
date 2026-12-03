@@ -189,9 +189,9 @@ if ( ! class_exists( 'Kirki_Color' ) ) {
 			$green = max( 0, min( 255, hexdec( substr( $hex, 2, 2 ) ) + $steps ) );
 			$blue  = max( 0, min( 255, hexdec( substr( $hex, 4, 2 ) ) + $steps ) );
 
-			$red_hex   = str_pad( dechex( $red ), 2, '0', STR_PAD_LEFT );
-			$green_hex = str_pad( dechex( $green ), 2, '0', STR_PAD_LEFT );
-			$blue_hex  = str_pad( dechex( $blue ), 2, '0', STR_PAD_LEFT );
+			$red_hex   = str_pad( dechex( (int) $red ), 2, '0', STR_PAD_LEFT );
+			$green_hex = str_pad( dechex( (int) $green ), 2, '0', STR_PAD_LEFT );
+			$blue_hex  = str_pad( dechex( (int) $blue ), 2, '0', STR_PAD_LEFT );
 			return self::sanitize_hex( $red_hex . $green_hex . $blue_hex );
 		}
 
@@ -213,9 +213,9 @@ if ( ! class_exists( 'Kirki_Color' ) ) {
 			$red   = ( $percentage * hexdec( substr( $hex1, 0, 2 ) ) + ( 100 - $percentage ) * hexdec( substr( $hex2, 0, 2 ) ) ) / 100;
 			$green = ( $percentage * hexdec( substr( $hex1, 2, 2 ) ) + ( 100 - $percentage ) * hexdec( substr( $hex2, 2, 2 ) ) ) / 100;
 			$blue  = ( $percentage * hexdec( substr( $hex1, 4, 2 ) ) + ( 100 - $percentage ) * hexdec( substr( $hex2, 4, 2 ) ) ) / 100;
-			$red_hex   = str_pad( dechex( $red ), 2, '0', STR_PAD_LEFT );
-			$green_hex = str_pad( dechex( $green ), 2, '0', STR_PAD_LEFT );
-			$blue_hex  = str_pad( dechex( $blue ), 2, '0', STR_PAD_LEFT );
+			$red_hex   = str_pad( dechex( (int) $red ), 2, '0', STR_PAD_LEFT );
+			$green_hex = str_pad( dechex( (int) $green ), 2, '0', STR_PAD_LEFT );
+			$blue_hex  = str_pad( dechex( (int) $blue ), 2, '0', STR_PAD_LEFT );
 			return self::sanitize_hex( $red_hex . $green_hex . $blue_hex );
 		}
 

@@ -444,7 +444,7 @@ if ( ! class_exists( 'Kirki_Controls_Repeater_Control' ) ) {
 									</figure>
 
 									<div class="actions">
-										<button type="button" class="button remove-button<# if ( ! field.default ) { #> hidden<# } #>"><?php echo esc_attr( $this->l10n['remove'] ); ?></button>
+										<button type="button" class="button remove-button<# if ( ! field.default ) { #> hidden<# } #>"><?php echo esc_html( $this->l10n['remove'] ); ?></button>
 										<button type="button" class="button upload-button" data-label=" <?php echo esc_attr( $this->l10n['add-image'] ); ?>" data-alt-label="<?php echo esc_attr( $this->l10n['change-image'] ); ?>" >
 											<# if ( field.default ) { #>
 												<?php echo esc_attr( $this->l10n['change-image'] ); ?>
@@ -520,7 +520,7 @@ if ( ! class_exists( 'Kirki_Controls_Repeater_Control' ) ) {
 
 							</div>
 						<# }); #>
-						<button type="button" class="button-link repeater-row-remove"><?php echo esc_attr( $this->l10n['remove'] ); ?></button>
+						<button type="button" class="button-link repeater-row-remove"><?php echo esc_html( $this->l10n['remove'] ); ?></button>
 					</div>
 				</li>
 			</script>

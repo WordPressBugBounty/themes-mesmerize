@@ -2,8 +2,8 @@
 
 Contributors: horearadu
 Tags: entertainment, food-and-drink, portfolio, one-column, two-columns, right-sidebar, grid-layout, custom-header, custom-menu, custom-logo, full-width-template, theme-options, translation-ready, featured-images, threaded-comments
-Requires at least: 5.6
-Tested up to: 7.1
+Requires at least: 7.0
+Tested up to: 7.2
 Requires PHP: 5.6
 
 == Description ==
@@ -136,17 +136,17 @@ The exceptions to this license are as follows:
     Source: https://www.pexels.com/photo/black-iphone-5-beside-paper-147408/
 
     * images/home_page_header.jpg
-    Source: https://pixabay.com/en/workplace-team-business-meeting-1245776/
+    Source: https://pxhere.com/en/photo/559565 - CC0 Public Domain
 
     * images/home_page_header-2.jpg
-    Source: https://pixabay.com/en/abstract-art-building-business-1867838/
+    Source: https://pxhere.com/en/photo/173738 - CC0 Public Domain
 
 
     * images/slideshow_slide1.jpg
     Source: http://www.uhdwallpapers.org/2016/11/natural-beauty-of-antelope-canyon-image-desktop-wallpaper.html
 
     * images/slideshow_slide2.jpg
-    Source: https://pixabay.com/en/water-wave-inside-tube-foam-731251/    
+    Source: https://pxhere.com/en/photo/7526 - CC0 Public Domain
 
 
     * images/headers/pexels-photo-450276-mobile.jpg
@@ -155,8 +155,9 @@ The exceptions to this license are as follows:
     * images/headers/pexels-photo-450276.jpg
     Source: https://www.pexels.com/photo/adult-brick-wall-bricks-casual-450276/
 
-    * images/headers/pixabay-girl-2618562.jpg
-    Source: https://pixabay.com/en/girl-woman-working-office-business-2618562/
+    * images/headers/header-woman-desk.jpg
+    Source: https://pxhere.com/en/photo/26634 - CC0 Public Domain
+    Modified by ExtendThemes: person added with Google Gemini (AI image editing). The modified image is released under CC0.
 
     * images/assets/images/home_page_header-3.jpg
     Source: https://www.maxpixel.net/Petals-Colorful-Flower-2591093

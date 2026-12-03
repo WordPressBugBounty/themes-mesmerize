@@ -453,7 +453,7 @@ function mesmerize_print_contact_boxes($index = 0)
 
     ?>
     <div data-type="group" <?php echo $preview_atts; ?> data-dynamic-mod="true">
-        <i class="big-icon fa <?php echo get_theme_mod($fields['icon_mod'], $fields['icon_default']); ?>"></i>
+        <i class="big-icon fa <?php echo esc_attr(get_theme_mod($fields['icon_mod'], $fields['icon_default'])); ?>"></i>
         <p>
             <?php echo wp_kses_post(get_theme_mod($fields['text_mod'], $fields['text_default'])); ?>
         </p>

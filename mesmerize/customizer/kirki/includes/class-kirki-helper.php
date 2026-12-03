@@ -796,8 +796,6 @@ if ( ! class_exists( 'Kirki_Helper' ) ) {
 			);
 
 			$products = array(
-				'wordpress',
-				'wordpress-alt',
 				'pressthis',
 				'update',
 				'screenoptions',

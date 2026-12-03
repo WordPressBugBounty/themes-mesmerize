@@ -140,6 +140,12 @@ if ( ! class_exists( 'ariColor' ) ) {
 		 * @param $mode     string          Color mode. Set to 'auto' if you want this auto-detected.
 		 */
 		private function __construct( $color = '', $mode = 'auto' ) {
+			// An empty color ( null, e.g. from a header preset or an unset option ) would reach strrpos() /
+			// array_key_exists() / maybe_hash_hex_color() as null: PHP 8.1+ / 8.5 deprecations, printed into the
+			// customizer scripts when WP_DEBUG_DISPLAY is on. Treat it as an empty string.
+			if ( null === $color || is_bool( $color ) ) {
+				$color = '';
+			}
 			$this->color = $color;
 			if ( ! method_exists( $this, 'from_' . $mode ) ) {
 				$mode = $this->get_mode( $color );
@@ -166,6 +172,9 @@ if ( ! class_exists( 'ariColor' ) ) {
 		 */
 		public static function newColor( $color, $mode = 'auto' ) {
 			// get an md5 for this color
+			if ( null === $color || is_bool( $color ) ) {
+				$color = '';
+			}
 			$color_md5 = ( is_array( $color ) ) ? md5( json_encode( $color ) . $mode ) : md5( $color . $mode );
 			// Set the instance if it does not already exist.
 			if ( ! isset( self::$instances[ $color_md5 ] ) ) {

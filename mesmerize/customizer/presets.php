@@ -976,7 +976,7 @@ return array (
       'header_background_type' => 'image',
       'header_bg_options_group_button' => '',
       'header_bg_color' => '#6a73da',
-      'header_front_page_image' => '[tag_theme_uri]/assets/images/headers/pixabay-girl-2618562.jpg',
+      'header_front_page_image' => '[tag_theme_uri]/assets/images/headers/header-woman-desk.jpg',
       'header_parallax_pro' => '',
       'header_bg_position' => 'center bottom',
       'header_parallax' => '1',

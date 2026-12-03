@@ -99,8 +99,8 @@ if ( ! apply_filters( 'mesmerize_is_companion_installed', false ) ) {
 }
 
 function mesmerize_load_ajax_data() {
-	$filter      = filter_input( INPUT_GET, 'filter', FILTER_SANITIZE_STRING );
-	$filter      = trim( $filter );
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only data lookup, same as before
+	$filter      = isset( $_GET['filter'] ) ? sanitize_text_field( wp_unslash( $_GET['filter'] ) ) : '';
 	$filterParts = explode( ".", $filter );
 
 	if ( empty( $filterParts ) ) {
@@ -1351,3 +1351,21 @@ add_action('admin_enqueue_scripts', function() {
         get_template_directory_uri() . '/customizer/css/wp7-elements-reset.css'
     );
 }, 1);
+
+/**
+ * The header image of header preset 5 was renamed to headers/header-woman-desk.jpg.
+ * Sites that applied that preset saved the old file's URL, so point it at the new file.
+ */
+function mesmerize_renamed_header_image( $value ) {
+	$old_suffix = '-girl-2618562.jpg';
+
+	if ( is_string( $value ) && substr( $value, -strlen( $old_suffix ) ) === $old_suffix ) {
+		return apply_filters( 'mesmerize_assets_url', get_template_directory_uri(), '/' ) . '/assets/images/headers/header-woman-desk.jpg';
+	}
+
+	return $value;
+}
+
+add_filter( 'theme_mod_header_front_page_image', 'mesmerize_renamed_header_image' );
+add_filter( 'theme_mod_inner_header_front_page_image', 'mesmerize_renamed_header_image' );
+add_filter( 'theme_mod_header_front_page_image_mobile', 'mesmerize_renamed_header_image' );

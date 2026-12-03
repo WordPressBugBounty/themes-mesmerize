@@ -421,16 +421,33 @@ mesmerizeDomReady(function ($) {
 
 mesmerizeDomReady(function ($) {
 
-    var morphed = $("[data-text-effect]");
+    // Only the theme's own header title / subtitle: stored markup ( a comment,
+    // a post, a block ) can carry a data-text-effect attribute too.
+    var morphed = $(".header-wrapper [data-text-effect]");
     if ($.fn.typed && morphed.length && JSON.parse(mesmerize_morph.header_text_morph)) {
         morphed.each(function () {
+            var strings;
+
+            try {
+                strings = JSON.parse($(this).attr('data-text-effect'));
+            } catch (e) {
+                return;
+            }
+
+            if (!$.isArray(strings) || !strings.length) {
+                return;
+            }
+
             $(this).empty();
             $(this).typed({
-                strings: JSON.parse($(this).attr('data-text-effect')),
+                strings: $.map(strings, function (string) {
+                    return String(string);
+                }),
                 typeSpeed: parseInt(mesmerize_morph.header_text_morph_speed),
+                // type the words as text, never parse them as HTML
+                contentType: null,
                 loop: true
             });
-
         });
     }
 });
